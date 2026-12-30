@@ -75,7 +75,7 @@ agy plugin install https://github.com/momsk/handshake
 ```
 
 - **Codex:** It also updates the plugin by itself. After a plugin update it skips the hook until you trust it again.
-- **To stay on one version in Codex:** Run `codex plugin marketplace remove momsk`, then `codex plugin marketplace add momsk/handshake@v0.2.2` and `codex plugin add handshake-handoff@momsk`.
+- **To stay on one version in Codex:** Run `codex plugin marketplace remove momsk`, then `codex plugin marketplace add momsk/handshake@v0.2.3` and `codex plugin add handshake-handoff@momsk`.
 
 ## Remove
 

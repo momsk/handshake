@@ -10,7 +10,7 @@
 Codex users get every push to `main` automatically, and must trust the hook again after any change in `plugins/handshake-handoff/`. Work on another branch, and merge only finished releases.
 
 1. Raise the version and run both test commands.
-2. Merge to `main`, then tag it, such as `v0.2.2`.
+2. Merge to `main`, then tag it, such as `v0.2.3`.
 3. Install from GitHub in all three agents and run the relay test.
 
 ## Relay test

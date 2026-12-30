@@ -7,10 +7,10 @@
 
 ## Release
 
-Codex users get every push to `main` automatically and must trust the hook again after each one. Work on another branch, and merge only finished releases.
+Codex users get every push to `main` automatically, and must trust the hook again after any change in `plugins/handshake-handoff/`. Work on another branch, and merge only finished releases.
 
 1. Raise the version and run both test commands.
-2. Merge to `main`, then tag it, such as `v0.2.1`.
+2. Merge to `main`, then tag it, such as `v0.2.2`.
 3. Install from GitHub in all three agents and run the relay test.
 
 ## Relay test
@@ -34,7 +34,7 @@ Open a different agent in the same folder and paste:
 
 > Finish the unfinished work in this folder.
 
-Then run `bash tests/relay-check.sh 2 FOLDER`.
+Then run `bash tests/relay-check.sh 2 FOLDER`. `HANDOFF.md` should no longer list wrens.md as remaining.
 
 ### 3. No handoff needed
 

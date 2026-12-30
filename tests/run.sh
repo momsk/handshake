@@ -64,7 +64,9 @@ hook_prints_rule() {
   CLAUDE_PLUGIN_ROOT="$PLUG" sh -c "$cmd" >"$TMP/hook.txt" && diff "$RULE" "$TMP/hook.txt"
 }
 t "startup hook prints the rule file" hook_prints_rule
-t "rule is not empty" test -s "$RULE"
+t "rule opens the way the README check expects" grep -q '^Before changing project files, read HANDOFF.md' "$RULE"
+t "rule asks for every remaining requirement" grep -qF 'copy every remaining requirement' "$RULE"
+t "hook runs in every session" jq -e '.hooks.SessionStart[0].matcher == null' "$PLUG/hooks/hooks.json"
 t "rule is under Claude Code's 10,000 character hook limit" test "$(wc -c <"$RULE")" -lt 10000
 for f in "$ROOT"/tests/*.sh; do t "bash syntax: ${f##*/}" bash -n "$f"; done
 has shellcheck && t "shellcheck" shellcheck -S warning "$ROOT"/tests/*.sh

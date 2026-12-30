@@ -1,7 +1,7 @@
 {
   "name": "handshake-handoff",
   "displayName": "Handshake",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Keeps unfinished work and its requirements in HANDOFF.md so another coding agent can continue.",
   "author": {
     "name": "momsk",

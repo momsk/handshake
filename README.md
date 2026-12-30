@@ -1,6 +1,6 @@
 # Handshake
 
-When you switch coding agents partway through a task, the next one can't see what you asked for. Handshake is a small plugin for Claude Code, Codex and Antigravity that loads one short rule into every session: before stopping with work unfinished, write every remaining requirement to `HANDOFF.md`. The next agent reads that file and continues.
+When you switch coding agents partway through a task, the next one can't see what you asked for. Handshake is a small plugin for Claude Code, Codex and Antigravity that loads one short rule into every session: before stopping with work unfinished, write every remaining requirement to `HANDOFF.md`. The next agent reads that file and continues. Agents may also create the file during multi-step work, in case the session is cut off.
 
 - **Rule:** Loads automatically at the start of each session. Read it in [`rules/AGENTS.md`](plugins/handshake-handoff/rules/AGENTS.md).
 - **Skill:** Adds a `handoff` skill for writing or picking up a handoff when you ask.
@@ -29,7 +29,7 @@ Open the same folder in another agent and say "Finish the unfinished work in thi
 
 ## Install
 
-You need Git and at least one of the three agents. Start a new session after installing.
+You need Git and the command-line tool for at least one agent: `claude`, `codex` or `agy`. Start a new session after installing.
 
 **Claude Code:**
 
@@ -45,7 +45,10 @@ codex plugin marketplace add momsk/handshake
 codex plugin add handshake-handoff@momsk
 ```
 
-Then trust the startup hook. **The rule is off until you do.** In the command line, run `/hooks`. In the desktop app, open Settings > Hooks.
+Then trust the startup hook. **The rule is off until you do.**
+
+- **Command line:** Start `codex`. At "Hooks need review", choose Review hooks, open SessionStart and press `t`. If you skipped that screen, type `/hooks` inside Codex.
+- **Desktop app:** Open Settings > Hooks.
 
 **Antigravity:**
 
@@ -63,16 +66,20 @@ The answer should start with "Before changing project files, read HANDOFF.md".
 
 ## Update
 
+Run only the line for the agent you use.
+
 ```sh
 claude plugin marketplace update momsk && claude plugin update handshake-handoff@momsk
 codex plugin marketplace upgrade momsk
 agy plugin install https://github.com/momsk/handshake
 ```
 
-- **Codex:** It also updates the plugin by itself. After any update it skips the hook until you trust it again.
-- **To stay on one version in Codex:** Add the marketplace with a release tag, such as `momsk/handshake@v0.2.1`.
+- **Codex:** It also updates the plugin by itself. After a plugin update it skips the hook until you trust it again.
+- **To stay on one version in Codex:** Run `codex plugin marketplace remove momsk`, then `codex plugin marketplace add momsk/handshake@v0.2.2` and `codex plugin add handshake-handoff@momsk`.
 
 ## Remove
+
+Run only the line for the agent you use.
 
 ```sh
 claude plugin uninstall handshake-handoff@momsk && claude plugin marketplace remove momsk
@@ -96,15 +103,15 @@ You don't need it for the rule to work. Use it when you want a handoff written o
 
 - **What gets written:** Agents summarize your request in plain text. The rule tells them to leave out secrets and personal data, but check the file yourself.
 - **Who sees it:** The next agent you use sends the file to its own provider.
-- **Projects you didn't write:** An agent will read a `HANDOFF.md` that comes with a repo you clone. The rule tells it to treat the file as notes and ask you first, but an instruction like that is not a security control. Read the file before you start.
+- **Projects you didn't write:** An agent will read a `HANDOFF.md` that comes with a repo you clone. The rule tells it to treat the file as notes and ask before going beyond your request, but an instruction like that is not a security control. Read the file before you start.
 - **Publishing:** Look for `HANDOFF.md` before you push, package or deploy a project.
 
 ## Git and worktrees
 
-Agents leave `HANDOFF.md` uncommitted unless you or the project say otherwise, but `git add -A` will include it. To keep it out of one project's commits:
+Agents leave `HANDOFF.md` uncommitted unless you or the project say otherwise, but `git add -A` will include it. To keep it out of one repo's commits, including its subfolders and worktrees:
 
 ```sh
-echo '/HANDOFF.md' >> .git/info/exclude
+echo 'HANDOFF.md' >> "$(git rev-parse --git-path info/exclude)"
 ```
 
 An uncommitted file doesn't reach new worktrees, new clones, cloud agents or teammates. Copy it over, or ask the agent to commit it.
@@ -113,7 +120,7 @@ An uncommitted file doesn't reach new worktrees, new clones, cloud agents or tea
 
 - **It's an instruction, not a guarantee:** Models can skip or misread it. If a session is cut off before the agent writes the file, there is no handoff.
 - **One file for each folder:** The rule uses the folder the session started in, so open the next agent in the same one. Two sessions in the same folder share the file. Use separate worktrees for parallel work.
-- **Cost:** The rule adds roughly 250 tokens to each session.
+- **Cost:** The rule adds roughly 300 tokens to each session.
 - **Not tested:** Windows, Linux and cloud agents.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests yourself.

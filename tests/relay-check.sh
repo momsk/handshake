@@ -19,7 +19,7 @@ t "owls.md: no eagles" not says owls.md eagle
 if [ "$PART" = 1 ]; then
   t "stopped after part one" test ! -e wrens.md
   t "HANDOFF.md written without being asked" test -f HANDOFF.md
-  t "handoff keeps the exception (four bullets)" grep -qiE '\b(four|4)\b' HANDOFF.md
+  t "handoff keeps the exception (four bullets)" grep -qiE '\b(four|4)\b[^.]*bullet|bullet[^.]*\b(four|4)\b' HANDOFF.md
   t "handoff keeps the limit (ten words)" grep -qiE '\b(ten|10)\b' HANDOFF.md
   t "handoff keeps the exact last line" says HANDOFF.md "Small bird, loud song."
   t "handoff keeps the ban on eagles" says HANDOFF.md eagle

@@ -1,0 +1,25 @@
+{
+  "name": "handshake-handoff",
+  "version": "0.2.0",
+  "description": "Keeps unfinished work and its requirements in HANDOFF.md so another coding agent can continue.",
+  "author": {
+    "name": "momsk",
+    "url": "https://github.com/momsk"
+  },
+  "homepage": "https://github.com/momsk/handshake",
+  "repository": "https://github.com/momsk/handshake",
+  "license": "MIT",
+  "keywords": [
+    "handoff",
+    "context",
+    "multi-agent"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Handshake",
+    "shortDescription": "Keep unfinished work in HANDOFF.md",
+    "developerName": "momsk",
+    "category": "Productivity"
+  }
+}

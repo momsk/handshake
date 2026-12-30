@@ -1,0 +1,16 @@
+{
+  "description": "Adds the shared handoff rule when a session starts.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/AGENTS.md\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

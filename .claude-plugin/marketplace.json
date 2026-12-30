@@ -1,0 +1,14 @@
+{
+  "name": "momsk",
+  "description": "Handshake: a handoff plugin for Claude Code, Codex and Antigravity.",
+  "owner": {
+    "name": "momsk"
+  },
+  "plugins": [
+    {
+      "name": "handshake-handoff",
+      "source": "./plugins/handshake-handoff",
+      "description": "Keeps unfinished work and its requirements in HANDOFF.md so another coding agent can continue."
+    }
+  ]
+}

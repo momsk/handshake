@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "handshake-handoff",
+  "displayName": "Handshake",
+  "version": "0.2.0",
+  "description": "Keeps unfinished work and its requirements in HANDOFF.md so another coding agent can continue.",
+  "author": {
+    "name": "momsk",
+    "url": "https://github.com/momsk"
+  },
+  "homepage": "https://github.com/momsk/handshake",
+  "repository": "https://github.com/momsk/handshake",
+  "license": "MIT",
+  "keywords": [
+    "handoff",
+    "context",
+    "multi-agent"
+  ]
+}

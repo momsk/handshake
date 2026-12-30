@@ -1,0 +1,17 @@
+{
+  "name": "momsk",
+  "plugins": [
+    {
+      "name": "handshake-handoff",
+      "source": {
+        "source": "local",
+        "path": "./plugins/handshake-handoff"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

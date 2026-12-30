@@ -131,7 +131,7 @@ Tested on macOS on 2026-12-30, with small made-up tasks and a handful of runs fo
 |---|---|---|
 | Claude Code | 2.1.358 | Passed every relay and edge case with plugin 0.2.3. |
 | Codex | 0.180.0 | Passed every relay and edge case with plugin 0.2.3. |
-| Antigravity | 1.6.5 | Passed every relay with plugin 0.2.1. Runs without prompts often stopped when started in a subfolder. Later wording aims to fix that and has not been retested. |
+| Antigravity | 1.6.6 | Passed 2 of 2 runs with plugin 0.2.3, one writing a handoff and one finishing it, both started in a subfolder. With 0.2.1 on version 1.6.5, runs without prompts often stopped there. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests yourself.
 

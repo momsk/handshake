@@ -123,6 +123,16 @@ An uncommitted file doesn't reach new worktrees, new clones, cloud agents or tea
 - **Cost:** The rule adds roughly 300 tokens to each session.
 - **Not tested:** Windows, Linux and cloud agents.
 
+## Tested with
+
+Tested on macOS on 2026-12-29, with small made-up tasks and a handful of runs for each case.
+
+| Agent | Version | Result |
+|---|---|---|
+| Claude Code | 2.1.358 | Passed every relay and edge case with plugin 0.2.2. |
+| Codex | 0.180.0 | Passed every relay with the 0.2.2 rule in a project file. Skipped the handoff in 1 of 5 runs started in a subfolder. Not yet tested through the startup hook. |
+| Antigravity | 1.6.5 | Passed every relay with plugin 0.2.1. Runs without prompts often stopped when started in a subfolder. The 0.2.2 wording aims to fix that and has not been retested. |
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests yourself.
 
 ## Licence

@@ -10,7 +10,7 @@
 Codex users get every push to `main` automatically and must trust the hook again after each one. Work on another branch, and merge only finished releases.
 
 1. Raise the version and run both test commands.
-2. Merge to `main`, then tag it, such as `v0.2.0`.
+2. Merge to `main`, then tag it, such as `v0.2.1`.
 3. Install from GitHub in all three agents and run the relay test.
 
 ## Relay test

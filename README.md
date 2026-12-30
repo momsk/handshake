@@ -25,7 +25,7 @@ You ask one agent for two files, and it stops after the first. It leaves this be
 - Write `wrens.md`.
 ```
 
-Open the project in another agent and say "Finish the unfinished work in this folder."
+Open the same folder in another agent and say "Finish the unfinished work in this folder."
 
 ## Install
 
@@ -70,7 +70,7 @@ agy plugin install https://github.com/momsk/handshake
 ```
 
 - **Codex:** It also updates the plugin by itself. After any update it skips the hook until you trust it again.
-- **To stay on one version in Codex:** Add the marketplace with a release tag, such as `momsk/handshake@v0.2.0`.
+- **To stay on one version in Codex:** Add the marketplace with a release tag, such as `momsk/handshake@v0.2.1`.
 
 ## Remove
 
@@ -112,7 +112,7 @@ An uncommitted file doesn't reach new worktrees, new clones, cloud agents or tea
 ## Limits
 
 - **It's an instruction, not a guarantee:** Models can skip or misread it. If a session is cut off before the agent writes the file, there is no handoff.
-- **One file for each project:** Two sessions in the same folder share it. Use separate worktrees for parallel work.
+- **One file for each folder:** The rule uses the folder the session started in, so open the next agent in the same one. Two sessions in the same folder share the file. Use separate worktrees for parallel work.
 - **Cost:** The rule adds roughly 250 tokens to each session.
 - **Not tested:** Windows, Linux and cloud agents.
 

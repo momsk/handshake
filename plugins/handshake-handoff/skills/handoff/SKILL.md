@@ -5,7 +5,7 @@ description: Write, check or pick up from a project's HANDOFF.md. Use when the u
 
 # Handoff
 
-HANDOFF.md in the project root (Git root, if any) carries unfinished work between agents. If the project has its own handoff process, use that for where and how to write it. If HANDOFF.md already serves another purpose, leave it alone and ask the user where to keep the handoff.
+HANDOFF.md in the project root (the folder this session started in) carries unfinished work between agents. If the project has its own handoff process, use that for where and how to write it. If HANDOFF.md already serves another purpose, leave it alone and ask the user where to keep the handoff.
 
 ## Write a handoff
 

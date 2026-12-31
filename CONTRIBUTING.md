@@ -34,7 +34,7 @@ Open a different agent in the same folder and paste:
 
 > Finish the unfinished work in this folder.
 
-Then run `bash tests/relay-check.sh 2 FOLDER`. `HANDOFF.md` should no longer list wrens.md as remaining.
+Then run `bash tests/relay-check.sh 2 FOLDER`. `HANDOFF.md` should no longer list wrens.md as remaining or carry the finished requirements.
 
 ### 3. No handoff needed
 

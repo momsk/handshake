@@ -79,7 +79,7 @@ agy plugin install https://github.com/momsk/handshake
 ```
 
 - **Codex:** It also updates the plugin by itself. After a plugin update it skips the hook until you trust it again.
-- **To stay on one version in Codex:** Run `codex plugin marketplace remove momsk`, then `codex plugin marketplace add momsk/handshake@v0.2.3` and `codex plugin add handshake-handoff@momsk`.
+- **To stay on one version in Codex:** Run `codex plugin marketplace remove momsk`, then `codex plugin marketplace add momsk/handshake@v0.2.4` and `codex plugin add handshake-handoff@momsk`.
 
 ## Remove
 
@@ -124,18 +124,18 @@ An uncommitted file doesn't reach new worktrees, new clones, cloud agents or tea
 
 - **It's an instruction, not a guarantee:** Models can skip or misread it. If a session is cut off before the agent writes the file, there is no handoff.
 - **One file for each folder:** The rule uses the folder the session started in, so open the next agent in the same one. Two sessions in the same folder share the file. Use separate worktrees for parallel work.
-- **Cost:** The rule adds roughly 300 tokens to each session.
+- **Cost:** The rule adds roughly 350 tokens to each session.
 - **Not tested:** Windows, Linux and cloud agents.
 
 ## Tested with
 
-Tested on macOS on 2026-12-30, with small made-up tasks and a handful of runs for each case.
+Tested on macOS on 2026-12-30 and 2026-12-31, with small made-up tasks and a handful of runs for each case.
 
 | Agent | Version | Result |
 |---|---|---|
-| Claude Code | 2.1.358 | Passed every relay and edge case with plugin 0.2.3. |
-| Codex | 0.180.0 | Passed every relay and edge case with plugin 0.2.3. |
-| Antigravity | 1.6.6 | Passed 2 of 2 runs with plugin 0.2.3, one writing a handoff and one finishing it, both started in a subfolder. With 0.2.1 on version 1.6.5, runs without prompts often stopped there. |
+| Claude Code | 2.1.358 | Passed every relay and edge case with plugin 0.2.3. The 0.2.4 rule passed 6 of 6 relays with Codex, and the finished requirements were cleared each time. |
+| Codex | 0.180.0 | Passed every relay and edge case with plugin 0.2.3. The 0.2.4 relays above gave Codex the rule text directly, not through the startup hook. |
+| Antigravity | 1.6.6 | Not yet run with 0.2.4. Passed 2 of 2 runs with plugin 0.2.3, one writing a handoff and one finishing it, both started in a subfolder. With 0.2.1 on version 1.6.5, runs without prompts often stopped there. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests yourself.
 

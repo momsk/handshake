@@ -22,7 +22,7 @@ HANDOFF.md in the folder this session started in carries unfinished work between
 6. Compare the file with the user's requests once more and add anything missing.
 7. Never include secrets, personal data or confidential details. Say in the file what you left out. Do not commit the file unless the user or project says to.
 
-Keep rules that cover the whole task until all of it is done. Then cut that task down to lasting decisions and open questions.
+Keep rules that cover the whole task until all of it is done. Then delete them, without restating them as decisions, and keep only lasting decisions and open questions, so old limits don't carry over to new work.
 
 If you can't write files, such as in a plan or read-only mode, put the same sections in your reply.
 

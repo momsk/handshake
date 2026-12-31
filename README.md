@@ -2,6 +2,10 @@
 
 When you switch coding agents partway through a task, the next one can't see what you asked for. Handshake is a small plugin for Claude Code, Codex and Antigravity that loads one short rule into every session: before stopping with work unfinished, write every remaining requirement to `HANDOFF.md`. The next agent reads that file and continues. Agents may also create the file during multi-step work, in case the session is cut off.
 
+<img src="docs/demo.gif" width="480" alt="Demo: Claude Code gets the full instructions for two files, writes the first, and leaves the remaining requirements in HANDOFF.md. Codex is then told only to finish the unfinished work in the folder, and writes the second file to those requirements.">
+
+*Replay of a real run on 2026-12-30, with the waiting time cut.*
+
 - **Rule:** Loads automatically at the start of each session. Read it in [`rules/AGENTS.md`](plugins/handshake-handoff/rules/AGENTS.md).
 - **Skill:** Adds a `handoff` skill for writing or picking up a handoff when you ask.
 - **Nothing else:** No network requests, no background process, and no changes to your own instruction files.

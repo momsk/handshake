@@ -133,9 +133,9 @@ Tested on macOS on 2026-12-30 and 2026-12-31, with small made-up tasks and a han
 
 | Agent | Version | Result |
 |---|---|---|
-| Claude Code | 2.1.358 | Passed every relay and edge case with plugin 0.2.3. The 0.2.4 rule passed 6 of 6 relays with Codex, and the finished requirements were cleared each time. |
-| Codex | 0.180.0 | Passed every relay and edge case with plugin 0.2.3. The 0.2.4 relays above gave Codex the rule text directly, not through the startup hook. |
-| Antigravity | 1.6.6 | Not yet run with 0.2.4. Passed 2 of 2 runs with plugin 0.2.3, one writing a handoff and one finishing it, both started in a subfolder. With 0.2.1 on version 1.6.5, runs without prompts often stopped there. |
+| Claude Code | 2.1.358 | Passed every relay and edge case with plugin 0.2.3. With 0.2.4, 6 of 6 relays with Codex were finished to the brief, and the finished requirements were cleared each time. |
+| Codex | 0.180.0 | Passed every relay and edge case with plugin 0.2.3. The 0.2.4 relays above used the startup hook. In 1 of them, Codex also copied a limit meant only for its own session into the handoff. |
+| Antigravity | 1.6.6 | Installs 0.2.4, but no relay has been run with it yet. Passed 2 of 2 runs with plugin 0.2.3, one writing a handoff and one finishing it, both started in a subfolder. With 0.2.1 on version 1.6.5, runs without prompts often stopped there. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests yourself.
 
